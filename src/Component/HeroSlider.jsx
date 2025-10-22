@@ -30,49 +30,102 @@ export default function HeroSlider() {
   ];
 
   return (
-    <section className="relative bg-gradient-to-b from-amber-50 to-amber-100">
+    // Fixed background for the entire section and vertical padding
+    <section className="bg-gray-100 py-16">
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
-        spaceBetween={50}
+        spaceBetween={0}
         slidesPerView={1}
-        navigation
-        pagination={{ clickable: true }}
+        navigation={{
+          prevEl: ".swiper-button-prev-custom",
+          nextEl: ".swiper-button-next-custom",
+        }}
+        pagination={{
+          clickable: true,
+          el: ".swiper-pagination-custom",
+        }}
         autoplay={{ delay: 5000, disableOnInteraction: false }}
         loop
-        className="rounded-2xl shadow-2xl max-w-7xl mx-auto mt-8 overflow-hidden"
+        // Defined max width and height for a sleek banner look
+        className="max-w-7xl mx-auto rounded-3xl shadow-2xl overflow-hidden h-[550px]"
       >
         {slides.map((slide) => (
           <SwiperSlide key={slide.id}>
-            <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 px-6 md:px-12 py-12 bg-white/60 backdrop-blur-md">
-              {/* Text Content */}
-              <div className="space-y-6 order-last md:order-first">
-                <h1 className="text-4xl md:text-5xl font-extrabold text-amber-900">
-                  {slide.title}
-                </h1>
-                <p className="text-lg text-amber-800 leading-relaxed max-w-md">
-                  {slide.text}
-                </p>
-                <button className="btn btn-primary bg-amber-600 hover:bg-amber-700 border-none rounded-full px-8">
-                  {slide.btnText}
-                </button>
-              </div>
-
-              {/* Image */}
-              <div className="flex justify-center">
+            {/* The slide content container: full size, relative for image positioning */}
+            <div className="w-full h-full relative">
+              {/* Background Image Container */}
+              <div className="absolute inset-0">
                 <img
                   src={slide.img}
                   alt={slide.title}
-                  className="w-full max-w-md rounded-2xl shadow-xl object-cover ring-4 ring-amber-100"
+                  className="w-full h-full object-cover"
                   loading="lazy"
                 />
+                {/* Semi-transparent dark overlay for better text contrast */}
+                <div className="absolute inset-0 bg-teal-900/60" />
+              </div>
+
+              {/* Text and Button Content Container: Centered and layered on top */}
+              <div className="absolute inset-0 flex items-center justify-center p-8 md:p-16 text-center">
+                <div className="max-w-3xl">
+                  <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4 drop-shadow-lg">
+                    {slide.title}
+                  </h1>
+                  <p className="text-lg sm:text-xl text-gray-200 leading-relaxed mb-8 drop-shadow-md">
+                    {slide.text}
+                  </p>
+
+                  <button className="px-10 py-3 text-lg font-bold bg-teal-400 text-teal-900 rounded-full shadow-xl transition duration-300 hover:bg-teal-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-teal-300 focus:ring-opacity-70">
+                    {slide.btnText}
+                  </button>
+                </div>
               </div>
             </div>
           </SwiperSlide>
         ))}
-      </Swiper>
 
-      {/* Decorative Snow Overlay */}
-      <div className="absolute inset-0 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/snow.png')] opacity-10" />
+        {/* Swiper Pagination Dots (Styled to be visible over the image) */}
+        <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-20 swiper-pagination-custom flex space-x-2"></div>
+
+        {/* Custom Navigation Buttons (Styled to be visible over the image) */}
+        <div className="absolute inset-y-0 w-full z-20 hidden lg:flex items-center justify-between pointer-events-none px-6">
+          {/* Prev Button */}
+          <div className="swiper-button-prev-custom pointer-events-auto cursor-pointer bg-white/30 p-3 rounded-full shadow-lg transition duration-300 hover:bg-white/50 text-white backdrop-blur-sm">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M15 19l-7-7 7-7"
+              />
+            </svg>
+          </div>
+
+          {/* Next Button */}
+          <div className="swiper-button-next-custom pointer-events-auto cursor-pointer bg-white/30 p-3 rounded-full shadow-lg transition duration-300 hover:bg-white/50 text-white backdrop-blur-sm">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </div>
+        </div>
+      </Swiper>
     </section>
   );
 }
