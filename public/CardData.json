@@ -1,0 +1,74 @@
+[
+  {
+    "serviceId": 101,
+    "serviceName": "Heated Bed & Shelter Upgrade Consultation",
+    "providerName": "WarmPaws Home Services",
+    "providerEmail": "contact@warmpaws.com",
+    "price": 45,
+    "rating": 4.7,
+    "slotsAvailable": 5,
+    "description": "Expert advice on selecting and installing insulated pet houses, heated beds, and safe heating pads for optimal winter comfort, especially for outdoor or older pets.",
+    "image": "https://i.postimg.cc/rw0PnbR9/71i-B6ksgyw-L-AC-SL1500.jpg",
+    "category": "Home Comfort"
+  },
+  {
+    "serviceId": 102,
+    "serviceName": "Winter Nutrition & Weight Check-up",
+    "providerName": "VitalVet Clinic",
+    "providerEmail": "clinic@vitalvet.net",
+    "price": 60,
+    "rating": 4.9,
+    "slotsAvailable": 3,
+    "description": "Veterinarian consultation on adjusting your pet's diet for winter energy needs, weight management, and essential supplement recommendations.",
+    "image": "https://i.postimg.cc/7ZGWscJT/Amazon-SB-Assets-OMG-1024x1024.webp",
+    "category": "Health & Wellness"
+  },
+  {
+    "serviceId": 103,
+    "serviceName": "Anti-Freeze Paw Protection Wax Application",
+    "providerName": "The Pampered Pet Spa",
+    "providerEmail": "book@pamperedpetspa.co",
+    "price": 20,
+    "rating": 4.8,
+    "slotsAvailable": 8,
+    "description": "Application of all-natural, protective paw wax to shield paws from ice, salt, and harsh winter chemicals during walks.",
+    "image": "https://i.postimg.cc/DwJMjD48/71-Pa-B9jl7s-L-AC-UF350-350-QL50.jpg",
+    "category": "Grooming & Protection"
+  },
+  {
+    "serviceId": 104,
+    "serviceName": "Indoor Pet Enrichment & Exercise Session",
+    "providerName": "ActiveTails Training",
+    "providerEmail": "trainers@activetails.org",
+    "price": 35,
+    "rating": 4.6,
+    "slotsAvailable": 4,
+    "description": "One-hour structured play session focusing on indoor games and mentally stimulating activities to prevent boredom and maintain fitness during cold weather.",
+    "image": "https://i.postimg.cc/MpMFP4fX/images.jpg",
+    "category": "Training & Activity"
+  },
+  {
+    "serviceId": 105,
+    "serviceName": "Senior Pet Joint Care Massage",
+    "providerName": "PetPhysio Center",
+    "providerEmail": "therapy@petphysio.com",
+    "price": 55,
+    "rating": 4.9,
+    "slotsAvailable": 2,
+    "description": "Therapeutic massage and gentle stretching designed to ease stiff joints and improve circulation, common issues for older pets in cold temperatures.",
+    "image": "https://i.postimg.cc/Z5BM7gvv/i-Stock-1007122602-20-281-29-1100x.webp",
+    "category": "Specialized Care"
+  },
+  {
+    "serviceId": 106,
+    "serviceName": "Emergency Pet Safety Kit Assembly",
+    "providerName": "ReadyPet Supplies",
+    "providerEmail": "support@readypet.com",
+    "price": 50,
+    "rating": 4.7,
+    "slotsAvailable": 6,
+    "description": "A pre-assembled kit service including emergency blanket, non-spill water bowl, 3-day food supply, and pet-safe ice melt for winter storm preparedness.",
+    "image": "https://i.postimg.cc/28Xtxmyv/images-1.jpg",
+    "category": "Preparedness"
+  }
+]
