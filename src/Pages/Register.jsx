@@ -1,11 +1,16 @@
 import React, { use, useState } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
 import { Link, useNavigate } from "react-router";
+import { toast } from "react-toastify";
+import { FaEye, FaEyeSlash } from "react-icons/fa6";
+import { FcGoogle } from "react-icons/fc";
 
 const Register = () => {
-  const { createUser, setUser, updateUser } = use(AuthContext);
+  const { createUser, setUser, updateUser, signInGoogle } = use(AuthContext);
   const navigate = useNavigate();
   const [passwordError, setPasswordError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+
   const handleRegister = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -14,6 +19,7 @@ const Register = () => {
     const email = form.email.value;
     const password = form.password.value;
     const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+
     if (!PASSWORD_REGEX.test(password)) {
       setPasswordError(
         "Password must be at least 6 characters long and include at least one uppercase letter and one lowercase letter"
@@ -22,6 +28,7 @@ const Register = () => {
     } else {
       setPasswordError("");
     }
+
     createUser(email, password)
       .then((result) => {
         const user = result.user;
@@ -29,74 +36,149 @@ const Register = () => {
           .then(() => {
             setUser({ ...user, displayName: name, photoURL: photo });
             navigate("/");
+            toast.success("Registration Successful!");
           })
           .catch((error) => {
-            console.log(error);
+            console.error(error);
             setUser(user);
+            toast.error("Profile update failed.");
           });
       })
       .catch((error) => {
-        alert(error);
+        toast.error(error.message || "Registration failed.");
       });
   };
+
+  const toggleVisibility = () => {
+    setShowPassword(!showPassword);
+  };
+
+  const handleGoogleSingIn = () => {
+    signInGoogle()
+      .then((result) => {
+        const user = result.user;
+        setUser(user);
+        navigate("/");
+        toast.success("Signed in with Google!");
+      })
+      .catch((e) => {
+        toast.error(e.message || "Google sign-in failed.");
+      });
+  };
+
   return (
-    <div className="hero bg-base-200 min-h-screen">
-      <div className="hero-content flex-col lg:flex-row-reverse">
-        <div className="text-center lg:text-left">
-          <h1 className="text-5xl font-bold">Register now!</h1>
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="flex flex-col lg:flex-row max-w-4xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <div className="p-8 lg:p-12 lg:w-1/2 bg-teal-600 flex flex-col justify-center items-center text-center">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">
+            Join Our Cozy Crew!
+          </h1>
+          <p className="text-teal-100 text-lg">
+            Create your account to unlock premium winter pet care services.
+          </p>
         </div>
-        <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
-          <form onSubmit={handleRegister} className="card-body">
-            <fieldset className="fieldset">
-              {/* name */}
-              <label className="label">Name</label>
+
+        <div className="w-full lg:w-1/2 p-8 sm:p-10">
+          <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">
+            Register Now
+          </h2>
+          <form onSubmit={handleRegister} className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Name
+              </label>
               <input
                 name="name"
                 type="text"
-                className="input"
-                placeholder="Name"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 shadow-sm"
+                placeholder="Your Name"
               />
-              {/* photo */}
-              <label className="label">Photo-URL</label>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Photo URL
+              </label>
               <input
                 name="photo"
                 type="text"
-                className="input"
-                placeholder="Photo-url"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 shadow-sm"
+                placeholder="Profile Picture URL"
               />
-              {/* email */}
-              <label className="label">Email</label>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Email
+              </label>
               <input
                 name="email"
                 type="email"
-                className="input"
-                placeholder="Email"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 shadow-sm"
+                placeholder="example@email.com"
                 required
               />
-              {/* password */}
-              <label className="label">Password</label>
-              <input
-                name="password"
-                type="password"
-                className="input"
-                placeholder="Password"
-                required
-              />
-              {passwordError && (
-                <p className="text-error text-xs">{passwordError}</p>
-              )}
-              <button type="submit" className="btn btn-neutral mt-4">
-                Register
-              </button>
+            </div>
 
-              <p className="font-semibold text-center pt-5">
-                Already Have An Account?{" "}
-                <Link className="text-accent" to="/login">
-                  Login
-                </Link>
-              </p>
-            </fieldset>
+            <div>
+              <div className="relative">
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Password
+                </label>
+                <input
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 shadow-sm pr-10"
+                  placeholder="Password"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={toggleVisibility}
+                  className="absolute inset-y-0 right-0 top-6 flex items-center pr-3 text-gray-400 hover:text-teal-600 transition duration-150"
+                >
+                  {showPassword ? (
+                    <FaEyeSlash size={20} />
+                  ) : (
+                    <FaEye size={20} />
+                  )}
+                </button>
+              </div>
+              {passwordError && (
+                <p className="text-red-500 text-xs mt-1">{passwordError}</p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-2.5 text-lg font-bold bg-teal-600 text-white rounded-lg shadow-md hover:bg-teal-700 transition duration-300 transform hover:scale-[1.005] cursor-pointer"
+            >
+              Register Account
+            </button>
           </form>
+
+          <div className="mt-6 space-y-3">
+            <div className="relative flex justify-center items-center">
+              <div className="absolute w-full border-t border-gray-300"></div>
+              <p className="relative bg-white px-2 text-sm text-gray-500">OR</p>
+            </div>
+            <button
+              onClick={handleGoogleSingIn}
+              className="w-full py-2.5 flex items-center justify-center space-x-2 border border-gray-300 bg-white text-gray-700 font-semibold rounded-lg shadow-sm hover:bg-gray-100 transition duration-150 cursor-pointer"
+            >
+              <FcGoogle size={24} /> <span>Sign Up With Google</span>
+            </button>
+          </div>
+
+          <p className="font-medium text-center pt-5 text-gray-600">
+            Already Have An Account?{" "}
+            <Link
+              className="text-teal-600 hover:underline font-semibold"
+              to="/login"
+            >
+              Login Here
+            </Link>
+          </p>
         </div>
       </div>
     </div>

@@ -24,8 +24,6 @@ const ServicesDetails = () => {
 
     setName("");
     setEmail("");
-
-    setTimeout(() => setBookingMessage(null), 5000);
   };
   const {
     serviceName,

@@ -1,6 +1,7 @@
 import React, { use } from "react";
 import { Link, NavLink } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
+import { toast, ToastContainer } from "react-toastify";
 
 const Navbar = () => {
   const { user, logOut } = use(AuthContext);
@@ -8,7 +9,7 @@ const Navbar = () => {
   const handleLogOut = () => {
     logOut()
       .then(() => {
-        alert("You Logged out seccessfully");
+        toast("You Logged out seccessfully");
       })
       .catch((error) => {
         console.log(error);
@@ -96,7 +97,7 @@ const Navbar = () => {
             </div>
 
             <button
-              className="px-4 py-2 text-sm font-semibold bg-red-500 text-white rounded-lg shadow-md hover:bg-red-600 transition duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50"
+              className="px-4 py-2 text-sm font-semibold bg-red-500 text-white rounded-lg shadow-md hover:bg-red-600 transition duration-300 cursor-pointer"
               type="button"
               onClick={handleLogOut}
             >
@@ -107,19 +108,20 @@ const Navbar = () => {
           <div className="flex space-x-3">
             <Link
               to="/login"
-              className="px-4 py-2 text-sm font-semibold bg-teal-600 text-white rounded-lg shadow-md hover:bg-teal-700 transition duration-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-opacity-50"
+              className="px-4 py-2 text-sm font-semibold bg-teal-600 text-white rounded-lg shadow-md hover:bg-teal-700 transition duration-300 cursor-pointer"
             >
               Login
             </Link>
             <Link
               to="/register"
-              className="hidden sm:inline-block px-4 py-2 text-sm font-semibold bg-gray-200 text-gray-700 rounded-lg shadow-md hover:bg-gray-300 transition duration-300 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50"
+              className="hidden sm:inline-block px-4 py-2 text-sm font-semibold bg-gray-200 text-gray-700 rounded-lg shadow-md hover:bg-gray-300 transition duration-300 cursor-pointer"
             >
               Register
             </Link>
           </div>
         )}
       </div>
+      <ToastContainer />
     </div>
   );
 };
