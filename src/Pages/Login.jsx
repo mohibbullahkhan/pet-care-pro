@@ -54,7 +54,7 @@ const Login = () => {
       .then((result) => {
         const user = result.user;
         setUser(user);
-        navigate("/");
+        navigate(location.state ? location.state : "/");
         toast.success("Signed in with Google!");
       })
       .catch((e) => {

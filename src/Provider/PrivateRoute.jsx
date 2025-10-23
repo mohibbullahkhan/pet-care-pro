@@ -6,6 +6,7 @@ import Loading from "../Pages/Loading";
 const PrivateRoute = ({ children }) => {
   const { user, loading } = use(AuthContext);
   const location = useLocation();
+  console.log(user, loading);
   if (loading) {
     return <Loading></Loading>;
   }

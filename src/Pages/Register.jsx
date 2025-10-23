@@ -1,12 +1,14 @@
 import React, { use, useState } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { FcGoogle } from "react-icons/fc";
 
 const Register = () => {
   const { createUser, setUser, updateUser, signInGoogle } = use(AuthContext);
+
+  const location = useLocation();
   const navigate = useNavigate();
   const [passwordError, setPasswordError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -58,7 +60,7 @@ const Register = () => {
       .then((result) => {
         const user = result.user;
         setUser(user);
-        navigate("/");
+        navigate(location.state ? location.state : "/");
         toast.success("Signed in with Google!");
       })
       .catch((e) => {
