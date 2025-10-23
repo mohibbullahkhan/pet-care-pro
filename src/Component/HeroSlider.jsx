@@ -24,7 +24,7 @@ export default function HeroSlider() {
       id: 3,
       title: "Winter Wellness Starts Here",
       text: "Pamper your pets with health checks, spa treatments, and warm snuggles. Discover a season full of comfort and care.",
-      img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop",
+      img: "https://i.postimg.cc/jdT8s1Jf/Gemini-Generated-Image-260fum260fum260f.png",
       btnText: "Get Started",
     },
   ];
