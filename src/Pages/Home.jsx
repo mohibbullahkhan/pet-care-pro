@@ -7,7 +7,7 @@ import HappyPawsGallery from "../Component/Gallery";
 const cardPromise = fetch("/CardData.json").then((res) => res.json());
 const Home = () => {
   const cardData = use(cardPromise);
-  // console.log(cardData);
+
   return (
     <div>
       <HeroSlider></HeroSlider>

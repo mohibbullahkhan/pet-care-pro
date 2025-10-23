@@ -8,7 +8,7 @@ const ServicesDetails = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [bookingMessage, setBookingMessage] = useState(null);
-  console.log(data, id);
+
   useEffect(() => {
     const serviceDetails = data.find(
       (singleData) => singleData.serviceId == id
