@@ -2,6 +2,7 @@ import React, { use } from "react";
 import HeroSlider from "../Component/HeroSlider";
 import ServiceCard from "../Component/ServiceCard";
 import WinterCareTips from "../Component/TipCard";
+import OurExperts from "../Component/OurExperts";
 const cardPromise = fetch("/CardData.json").then((res) => res.json());
 const Home = () => {
   const cardData = use(cardPromise);
@@ -24,6 +25,9 @@ const Home = () => {
       </div>
       <div>
         <WinterCareTips></WinterCareTips>
+      </div>
+      <div>
+        <OurExperts></OurExperts>
       </div>
     </div>
   );

@@ -7,6 +7,9 @@ import NewsDetails from "../Pages/ServicesDetails";
 import PrivateRoute from "../Provider/PrivateRoute";
 import ServicesDetails from "../Pages/ServicesDetails";
 import Loading from "../Pages/Loading";
+import ServiceCard from "../Component/ServiceCard";
+import Services from "../Pages/Services";
+import MyProfile from "../Pages/MyProfile";
 
 export const router = createBrowserRouter([
   {
@@ -34,6 +37,16 @@ export const router = createBrowserRouter([
         ),
         loader: () => fetch("/CardData.json"),
         hydrateFallbackElement: <Loading></Loading>,
+      },
+      {
+        path: "/services",
+        element: <Services></Services>,
+        loader: () => fetch("/CardData.json"),
+        hydrateFallbackElement: <Loading></Loading>,
+      },
+      {
+        path: "/myprofile",
+        Component: MyProfile,
       },
     ],
   },
