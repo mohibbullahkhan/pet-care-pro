@@ -3,9 +3,10 @@ import { AuthContext } from "../Provider/AuthProvider";
 import { Link, useLocation, useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
+import { FcGoogle } from "react-icons/fc";
 
 const Login = () => {
-  const { signIn, forgetPassword } = use(AuthContext);
+  const { signIn, forgetPassword, setUser, signInGoogle } = use(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
   const emailRef = useRef();
@@ -48,7 +49,18 @@ const Login = () => {
   const toggleVisibility = () => {
     setShowPassword(!showPassword);
   };
-
+  const handleGoogleSingIn = () => {
+    signInGoogle()
+      .then((result) => {
+        const user = result.user;
+        setUser(user);
+        navigate("/");
+        toast.success("Signed in with Google!");
+      })
+      .catch((e) => {
+        toast.error(e.message || "Google sign-in failed.");
+      });
+  };
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
       <div className="flex flex-col lg:flex-row-reverse max-w-4xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden">
@@ -122,7 +134,12 @@ const Login = () => {
             >
               Login
             </button>
-
+            <button
+              onClick={handleGoogleSingIn}
+              className="w-full py-2.5 flex items-center justify-center space-x-2 border border-gray-300 bg-white text-gray-700 font-semibold rounded-lg shadow-sm hover:bg-gray-100 transition duration-150 cursor-pointer"
+            >
+              <FcGoogle size={24} /> <span>Sign In With Google</span>
+            </button>
             <p className="font-medium text-center pt-5 text-gray-600">
               Don't Have An Account?{" "}
               <Link
