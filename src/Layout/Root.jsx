@@ -8,7 +8,7 @@ const Root = () => {
   const { state } = useNavigation();
   return (
     <div>
-      <header>
+      <header className="">
         <Navbar></Navbar>
       </header>
       <main>

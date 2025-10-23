@@ -12,7 +12,7 @@ const Navbar = () => {
         toast("You Logged out seccessfully");
       })
       .catch((error) => {
-        console.log(error);
+        toast(error);
       });
   };
 
@@ -87,6 +87,7 @@ const Navbar = () => {
           <div className="flex items-center space-x-4">
             <div className="relative group cursor-pointer">
               <img
+                referrerPolicy="no-referrer"
                 className="w-10 h-10 rounded-full object-cover ring-2 ring-teal-500 transition-transform duration-300 group-hover:scale-105"
                 src={user?.photoURL || "https://via.placeholder.com/150?text=P"}
                 alt={user?.displayName || "User"}
