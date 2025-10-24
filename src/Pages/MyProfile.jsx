@@ -33,8 +33,8 @@ const MyProfile = () => {
 
       toast.success("Profile updated successfully! 🎉");
       setIsUpdating(false);
-    } catch (error) {
-      toast.error("Failed to update profile. Please try again.");
+    } catch (e) {
+      toast.error("Failed to update profile. Please try again.", e);
     } finally {
       setIsLoading(false);
     }
