@@ -10,6 +10,8 @@ import Loading from "../Pages/Loading";
 import ServiceCard from "../Component/ServiceCard";
 import Services from "../Pages/Services";
 import MyProfile from "../Pages/MyProfile";
+import Faq from "../Pages/Faq";
+import Contact from "../Pages/Contact";
 
 export const router = createBrowserRouter([
   {
@@ -19,6 +21,14 @@ export const router = createBrowserRouter([
       {
         index: true,
         Component: Home,
+      },
+      {
+        path: "/faq",
+        Component: Faq,
+      },
+      {
+        path: "/contact",
+        Component: Contact,
       },
       {
         path: "/login",
@@ -46,7 +56,12 @@ export const router = createBrowserRouter([
       },
       {
         path: "/myprofile",
-        Component: MyProfile,
+
+        element: (
+          <PrivateRoute>
+            <MyProfile></MyProfile>
+          </PrivateRoute>
+        ),
       },
     ],
   },

@@ -4,7 +4,7 @@ import { Link } from "react-router";
 const ServiceCard = ({ card }) => {
   const { serviceId, serviceName, image, rating, price } = card;
   return (
-    <div className="mt-10 bg-white rounded-xl shadow-2xl overflow-hidden max-w-sm mx-auto transform transition duration-500 hover:scale-[1.03] hover:shadow-3xl">
+    <div className="my-10 bg-white rounded-xl shadow-2xl overflow-hidden max-w-sm mx-auto transform transition duration-500 hover:scale-[1.03] hover:shadow-3xl ">
       <div className="h-56 overflow-hidden">
         <img
           src={image}
